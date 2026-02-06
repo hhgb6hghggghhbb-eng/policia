@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARP — Guia Policial</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #e0e6f0;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0d1b3e 0%, #1a2a5e 50%, #0d1b3e 100%);
+            border-bottom: 3px solid #3b82f6;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233b82f6' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+            position: relative;
+        }
+
+        .hero h1 .badge {
+            display: inline-block;
+            background: #3b82f6;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            vertical-align: super;
+            margin-left: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            color: #93a3c0;
+            margin-top: 8px;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 20px auto 0;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px 12px 44px;
+            border: 2px solid #1e3a6e;
+            border-radius: 12px;
+            background: #0f1b35;
+            color: #e0e6f0;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: #3b82f6;
+        }
+
+        .search-container::before {
+            content: '🔍';
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            background: #111a30;
+            color: #7da4d4;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #1e2d4d;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: #1a2d52;
+            color: #93bbef;
+            border-color: #3b82f6;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon {
+            font-size: 1.5rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: #111a2e;
+            border: 1px solid #1c2b48;
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .card .cmd {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 4px;
+        }
+
+        .card .desc {
+            color: #8899b3;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .card .usage {
+            background: #0a1020;
+            border: 1px solid #1c2b48;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #93c5fd;
+        }
+
+        .card .usage::before {
+            content: '💡 ';
+        }
+
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .key-table thead th {
+            background: #131d35;
+            color: #60a5fa;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .key-table tbody tr {
+            border-bottom: 1px solid #1a2540;
+            transition: background 0.2s;
+        }
+
+        .key-table tbody tr:hover {
+            background: #131d35;
+        }
+
+        .key-table td {
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+
+        .key-badge {
+            display: inline-block;
+            background: #1e3a6e;
+            color: #93c5fd;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #2a4f8a;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-police { background: #1e3a6e33; color: #60a5fa; border: 1px solid #2a4f8a; }
+        .tag-resource { background: #1e3a2033; color: #4ade80; border: 1px solid #2a5a3a; }
+
+        .hidden { display: none !important; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #4a5568;
+            font-size: 0.8rem;
+            border-top: 1px solid #1a2540;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>🚔 Guia Policial <span class="badge">SARP</span></h1>
+    <p>Comandos, teclas e binds exclusivos para policiais</p>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar comando, tecla ou ação..." oninput="filterAll()">
+    </div>
+</div>
+
+<div class="container">
+
+    <nav class="nav-links">
+        <a href="#comandos">Comandos</a>
+        <a href="#teclas">Teclas & Binds</a>
+        <a href="#sirene">Sirene</a>
+        <a href="#radar">Radar</a>
+        <a href="#helicam">Helicam</a>
+        <a href="#mdt">MDT / Dispatch</a>
+    </nav>
+
+    <!-- COMANDOS POLICIAIS -->
+    <div class="section" id="comandos">
+        <div class="section-title"><span class="icon">📋</span> Comandos Policiais</div>
+        <div class="card-grid" id="cmdGrid">
+
+            <div class="card" data-search="cuff algemar">
+                <div class="cmd">/cuff</div>
+                <div class="desc">Algemar ou desalgemar o jogador mais próximo</div>
+                <div class="usage">/cuff</div>
+            </div>
+
+            <div class="card" data-search="sc softcuff algemar suave">
+                <div class="cmd">/sc</div>
+                <div class="desc">Algemar suavemente (soft-cuff)</div>
+                <div class="usage">/sc</div>
+            </div>
+
+            <div class="card" data-search="escort escoltar">
+                <div class="cmd">/escort</div>
+                <div class="desc">Escoltar jogador detido/algemado</div>
+                <div class="usage">/escort</div>
+            </div>
+
+            <div class="card" data-search="spikestrip espinhos faixa">
+                <div class="cmd">/spikestrip</div>
+                <div class="desc">Colocar faixa de espinhos na pista</div>
+                <div class="usage">/spikestrip</div>
+            </div>
+
+            <div class="card" data-search="callsign indicativo">
+                <div class="cmd">/callsign [indicativo]</div>
+                <div class="desc">Definir seu indicativo/callsign</div>
+                <div class="usage">/callsign A-1</div>
+            </div>
+
+            <div class="card" data-search="pobject objeto cone barreira">
+                <div class="cmd">/pobject [tipo]</div>
+                <div class="desc">Colocar objeto policial (cone, barreira, etc.)</div>
+                <div class="usage">/pobject cone</div>
+            </div>
+
+            <div class="card" data-search="clearcasings capsulas bala limpar">
+                <div class="cmd">/clearcasings</div>
+                <div class="desc">Limpar cápsulas de bala da área</div>
+                <div class="usage">/clearcasings</div>
+            </div>
+
+            <div class="card" data-search="clearblood sangue limpar">
+                <div class="cmd">/clearblood</div>
+                <div class="desc">Limpar marcas de sangue da área</div>
+                <div class="usage">/clearblood</div>
+            </div>
+
+            <div class="card" data-search="seizecash apreender dinheiro">
+                <div class="cmd">/seizecash [id]</div>
+                <div class="desc">Apreender dinheiro do jogador</div>
+                <div class="usage">/seizecash 5</div>
+            </div>
+
+            <div class="card" data-search="cam camera seguranca">
+                <div class="cmd">/cam</div>
+                <div class="desc">Alternar câmera de segurança</div>
+                <div class="usage">/cam</div>
+            </div>
+
+            <div class="card" data-search="takedna dna amostra">
+                <div class="cmd">/takedna [id]</div>
+                <div class="desc">Coletar amostra de DNA do jogador</div>
+                <div class="usage">/takedna 5</div>
+            </div>
+
+            <div class="card" data-search="depot deposito veiculo">
+                <div class="cmd">/depot [placa]</div>
+                <div class="desc">Enviar veículo para o depósito policial</div>
+                <div class="usage">/depot ABC1234</div>
+            </div>
+
+            <div class="card" data-search="anklet tornozeleira">
+                <div class="cmd">/anklet [id]</div>
+                <div class="desc">Colocar tornozeleira eletrônica no jogador</div>
+                <div class="usage">/anklet 5</div>
+            </div>
+
+            <div class="card" data-search="ankletlocation localizacao tornozeleira">
+                <div class="cmd">/ankletlocation [id]</div>
+                <div class="desc">Ver localização da tornozeleira eletrônica</div>
+                <div class="usage">/ankletlocation 5</div>
+            </div>
+
+            <div class="card" data-search="flagplate placa marcar suspeita">
+                <div class="cmd">/flagplate [placa]</div>
+                <div class="desc">Marcar placa como suspeita/procurada</div>
+                <div class="usage">/flagplate ABC1234</div>
+            </div>
+
+            <div class="card" data-search="unflagplate placa desmarcar">
+                <div class="cmd">/unflagplate [placa]</div>
+                <div class="desc">Remover marcação de placa suspeita</div>
+                <div class="usage">/unflagplate ABC1234</div>
+            </div>
+
+            <div class="card" data-search="plateinfo placa informacao consultar">
+                <div class="cmd">/plateinfo [placa]</div>
+                <div class="desc">Consultar informações de uma placa</div>
+                <div class="usage">/plateinfo ABC1234</div>
+            </div>
+
+            <div class="card" data-search="grantlicense licenca conceder">
+                <div class="cmd">/grantlicense [id] [tipo]</div>
+                <div class="desc">Conceder licença a um jogador</div>
+                <div class="usage">/grantlicense 5 driver</div>
+            </div>
+
+            <div class="card" data-search="revokelicense licenca revogar">
+                <div class="cmd">/revokelicense [id] [tipo]</div>
+                <div class="desc">Revogar licença de um jogador</div>
+                <div class="usage">/revokelicense 5 driver</div>
+            </div>
+
+            <div class="card" data-search="paytow pagar guincho">
+                <div class="cmd">/paytow [id] [valor]</div>
+                <div class="desc">Pagar serviço de guincho</div>
+                <div class="usage">/paytow 5 500</div>
+            </div>
+
+            <div class="card" data-search="paylawyer pagar advogado">
+                <div class="cmd">/paylawyer [id] [valor]</div>
+                <div class="desc">Pagar advogado</div>
+                <div class="usage">/paylawyer 5 1000</div>
+            </div>
+
+            <div class="card" data-search="911p panico botao alerta">
+                <div class="cmd">/911p</div>
+                <div class="desc">Botão de pânico — envia alerta geral</div>
+                <div class="usage">/911p</div>
+            </div>
+
+            <div class="card" data-search="jail prender prisao">
+                <div class="cmd">/jail [id] [tempo]</div>
+                <div class="desc">Prender jogador (minutos)</div>
+                <div class="usage">/jail 5 30</div>
+            </div>
+
+            <div class="card" data-search="unjail soltar">
+                <div class="cmd">/unjail [id]</div>
+                <div class="desc">Soltar jogador da prisão</div>
+                <div class="usage">/unjail 5</div>
+            </div>
+
+            <div class="card" data-search="mdt terminal dados">
+                <div class="cmd">/mdt</div>
+                <div class="desc">Abrir o MDT (Mobile Data Terminal)</div>
+                <div class="usage">/mdt — ou tecla K</div>
+            </div>
+
+            <div class="card" data-search="dispatch despacho">
+                <div class="cmd">/dispatch</div>
+                <div class="desc">Ativar/desativar notificações de dispatch</div>
+                <div class="usage">/dispatch</div>
+            </div>
+
+            <div class="card" data-search="tempodeptr detencao tempo">
+                <div class="cmd">/tempodeptr [id] [mins]</div>
+                <div class="desc">Ver/definir tempo de detenção (grade ≥ 12)</div>
+                <div class="usage">/tempodeptr 5 60</div>
+            </div>
+
+            <div class="card" data-search="radar velocidade">
+                <div class="cmd">/radar</div>
+                <div class="desc">Ativar/desativar radar de velocidade</div>
+                <div class="usage">/radar</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TECLAS EXCLUSIVAS -->
+    <div class="section" id="teclas">
+        <div class="section-title"><span class="icon">⌨️</span> Teclas Gerais da Polícia</div>
+        <table class="key-table" id="keyTable">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Contexto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">K</span></td><td>Abrir MDT</td><td>On duty como policial</td></tr>
+                <tr><td><span class="key-badge">F2</span></td><td>Mini painel policial</td><td>On duty como policial</td></tr>
+                <tr><td><span class="key-badge">E</span></td><td>Remover spike strip próximo</td><td>On duty, perto de spike</td></tr>
+                <tr><td><span class="key-badge">E</span></td><td>Responder ao último dispatch</td><td>On duty</td></tr>
+                <tr><td><span class="key-badge">O</span></td><td>Abrir menu de dispatch</td><td>On duty</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SIRENE -->
+    <div class="section" id="sirene">
+        <div class="section-title"><span class="icon">🚨</span> Controles de Sirene (Viatura)</div>
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Resource</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">Q</span></td><td>Alternar luzes policiais (liga/desliga)</td><td><span class="tag tag-resource">Renewed-Sirensync</span></td></tr>
+                <tr><td><span class="key-badge">E</span></td><td>Buzina da sirene (segurar)</td><td><span class="tag tag-resource">Renewed-Sirensync</span></td></tr>
+                <tr><td><span class="key-badge">R</span></td><td>Mudar tom da sirene (ciclar tons 1–3)</td><td><span class="tag tag-resource">Renewed-Sirensync</span></td></tr>
+                <tr><td><span class="key-badge">Left Alt</span></td><td>Sirene manual rápida (toggle on/off)</td><td><span class="tag tag-resource">Renewed-Sirensync</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- RADAR -->
+    <div class="section" id="radar">
+        <div class="section-title"><span class="icon">📡</span> Radar Policial</div>
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Resource</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">N</span></td><td>Ligar/Desligar radar</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+                <tr><td><span class="key-badge">F7</span></td><td>Abrir/Fechar painel do radar (interação com mouse)</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+                <tr><td><span class="key-badge">J</span></td><td>Salvar leitura de velocidade atual</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+                <tr><td><span class="key-badge">M</span></td><td>Travar/destravar radar</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+                <tr><td><span class="key-badge">←</span></td><td>Selecionar radar frontal</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+                <tr><td><span class="key-badge">→</span></td><td>Selecionar radar traseiro</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+                <tr><td><span class="key-badge">F10</span></td><td>Alternar log do radar</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+                <tr><td><span class="key-badge">F11</span></td><td>Alternar lista BOLO</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+                <tr><td><span class="key-badge">F12</span></td><td>Mostrar/ocultar keybinds do radar</td><td><span class="tag tag-resource">sd-policeradar</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- HELICAM -->
+    <div class="section" id="helicam">
+        <div class="section-title"><span class="icon">🚁</span> Helicam (Câmera do Helicóptero)</div>
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Condição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">E</span></td><td>Alternar helicam (ligar/desligar)</td><td>Piloto do helicóptero policial</td></tr>
+                <tr><td><span class="key-badge">Botão Direito</span></td><td>Alternar visão (noturna/térmica)</td><td>Helicam ativa</td></tr>
+                <tr><td><span class="key-badge">Space</span></td><td>Lock-on no veículo alvo</td><td>Helicam ativa, escaneando</td></tr>
+                <tr><td><span class="key-badge">Enter</span></td><td>Adicionar veículo ao BOLO</td><td>Veículo travado na helicam</td></tr>
+                <tr><td><span class="key-badge">H</span></td><td>Alternar holofote (spotlight)</td><td>Em helicóptero policial</td></tr>
+                <tr><td><span class="key-badge">Numpad +</span></td><td>Aumentar tamanho do holofote</td><td>Spotlight ativo</td></tr>
+                <tr><td><span class="key-badge">Numpad -</span></td><td>Diminuir tamanho do holofote</td><td>Spotlight ativo</td></tr>
+                <tr><td><span class="key-badge">Scroll ↑</span></td><td>Zoom in (helicam)</td><td>Helicam ativa</td></tr>
+                <tr><td><span class="key-badge">Scroll ↓</span></td><td>Zoom out (helicam)</td><td>Helicam ativa</td></tr>
+                <tr><td><span class="key-badge">X</span></td><td>Rapel do helicóptero</td><td>Passageiro (assento 1 ou 2)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- CÂMERA SEGURANÇA -->
+    <div class="section" id="mdt">
+        <div class="section-title"><span class="icon">📹</span> Câmera de Segurança (/cam)</div>
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">W</span></td><td>Zoom in</td></tr>
+                <tr><td><span class="key-badge">S</span></td><td>Zoom out</td></tr>
+                <tr><td><span class="key-badge">A</span></td><td>Rotacionar para esquerda</td></tr>
+                <tr><td><span class="key-badge">D</span></td><td>Rotacionar para direita</td></tr>
+                <tr><td><span class="key-badge">Backspace</span></td><td>Sair da câmera</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer>
+    SARP Server — Guia Policial — Gerado em Fevereiro 2026
+</footer>
+
+<script>
+function filterAll() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    // Filter cards
+    document.querySelectorAll('.card').forEach(card => {
+        const text = (card.textContent + ' ' + (card.dataset.search || '')).toLowerCase();
+        card.classList.toggle('hidden', query && !text.includes(query));
+    });
+    // Filter table rows
+    document.querySelectorAll('.key-table tbody tr').forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.classList.toggle('hidden', query && !text.includes(query));
+    });
+}
+</script>
+
+</body>
+</html>
